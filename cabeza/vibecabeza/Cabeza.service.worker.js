@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797222902|516847895';
+const CACHE_VERSION = '1797223839|62466624';
 /** @type {string} */
 const CACHE_PREFIX = 'Cabeza-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;

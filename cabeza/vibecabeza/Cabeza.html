@@ -93,7 +93,20 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="Cabeza.icon.png" />
 <link rel="apple-touch-icon" href="Cabeza.apple-touch-icon.png"/>
 <link rel="manifest" href="Cabeza.manifest.json">
-
+<script>
+// Godot reloads before its service worker is active, so the first visit fails
+// without server-sent isolation headers. Reload once more when it is ready.
+if (window.crossOriginIsolated) {
+	sessionStorage.removeItem('coiReload');
+} else if ('serviceWorker' in navigator) {
+	navigator.serviceWorker.ready.then(() => {
+		if (!sessionStorage.getItem('coiReload')) {
+			sessionStorage.setItem('coiReload', '1');
+			window.location.reload();
+		}
+	});
+}
+</script>
 	</head>
 	<body>
 		<canvas id="canvas">
